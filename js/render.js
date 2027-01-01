@@ -122,6 +122,7 @@
 
   /* ---------------------------------------------------------------- terrain */
   Renderer.prototype.drawTerrain = function (terrain, finishX) {
+    this.terrain = terrain;
     var ctx = this.ctx, p = this.pal, s = this.scale, w = this.w, h = this.h;
     var pts = terrain.pts;
     var left = this.cam.sx - (w * 0.34) / s - 40;
@@ -190,7 +191,7 @@
 
   /* ---------------------------------------------------------------- checkpoints */
   Renderer.prototype.drawCheckpoints = function (cps, active) {
-    if (!cps || !cps.length) return;
+    if (!cps || !cps.length || !this.terrain) return;
     var ctx = this.ctx, s = this.scale, w = this.w, h = this.h;
     for (var i = 0; i < cps.length; i++) {
       var x = (cps[i] - this.cam.sx) * s + w * 0.34;

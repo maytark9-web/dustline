@@ -499,6 +499,13 @@
   var frames = 0;
 
   function render(dt, now) {
+    try { renderInner(dt, now); } catch (e) {
+      (window.__errors = window.__errors || []).push(String(e && e.message || e));
+      if (window.__errors.length < 6) console.error(e);
+    }
+  }
+
+  function renderInner(dt, now) {
     var ctx = renderer.ctx;
     ctx.setTransform(renderer.dpr, 0, 0, renderer.dpr, 0, 0);
     var t = now / 1000;
@@ -917,6 +924,7 @@
     press: function (k, v) { Input[k] = !!v; },
     input: Input,
     renderer: renderer,
+    errors: function () { return window.__errors || []; },
     info: function () {
       var b = G.bike;
       return {
