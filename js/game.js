@@ -356,7 +356,7 @@
 
     /* stuck in a hole: never let the player sit there */
     if (G.state === 'ride' && G.running && !b.crashed) {
-      if (b.grounded && Math.abs(b.vel.x) < 12 && Math.abs(b.vel.y) < 12) G.stuckT = (G.stuckT || 0) + dt;
+      if ((Input.gas || Input.brake) && b.grounded && Math.abs(b.vel.x) < 12 && Math.abs(b.vel.y) < 12) G.stuckT = (G.stuckT || 0) + dt;
       else G.stuckT = 0;
       if (G.stuckT > 2.4) {
         G.stuckT = 0;
