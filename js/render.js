@@ -96,11 +96,11 @@
     ctx.fillStyle = p.sun;
     ctx.fill();
 
-    /* parallax ridges */
+    /* parallax ridges, kept above the dirt line */
     for (var L = 0; L < 3; L++) {
       var layer = this.ridges[L];
       var par = 0.10 + L * 0.13;
-      var baseY = h * (0.60 + L * 0.055);
+      var baseY = h * (0.50 + L * 0.045);
       var ox = -(this.cam.sx * par * this.scale) % (w * 1.2);
       ctx.beginPath();
       ctx.moveTo(-40, h);
@@ -108,7 +108,7 @@
       for (var j = 0; j <= n; j++) {
         var px = -40 + (j / n) * (w + 120);
         var idx = j % n;
-        var py = baseY + layer.pts[idx] * (this.scale * 0.9);
+        var py = baseY + layer.pts[idx] * this.scale * 0.42;
         ctx.lineTo(px + ox * 0.35, py);
       }
       ctx.lineTo(w + 40, h);
@@ -169,6 +169,23 @@
         else ctx.lineTo(qx, qy);
       }
       ctx.stroke();
+
+      /* crust: a lighter band right under the surface so the dirt reads as ground */
+      ctx.globalAlpha = 0.5;
+      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.lineWidth = Math.max(6, 14 * s);
+      ctx.beginPath();
+      started = false;
+      for (var m = i0; m <= i1; m++) {
+        var r2 = pts[m];
+        if (!r2.solid) { started = false; continue; }
+        var rx2 = (r2.x - this.cam.sx) * s + w * 0.34;
+        var ry2 = h * 0.60 - (r2.y - this.cam.sy) * s + 9 * s;
+        if (!started) { ctx.moveTo(rx2, ry2); started = true; }
+        else ctx.lineTo(rx2, ry2);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
       ctx.restore();
     }
 
@@ -254,15 +271,15 @@
     ctx.fill();
   }
 
-  /* draw a bike+rider at world coords; opts: {alpha, crashed} */
+  /* draw a bike+rider at world coords; opts: {alpha} */
   Renderer.prototype.drawBike = function (bike, opts) {
     opts = opts || {};
     var ctx = this.ctx, s = this.scale;
     var P = this.worldToScreen(bike.pos.x, bike.pos.y);
     var ca = Math.cos(bike.ang), sa = Math.sin(bike.ang);
-    var upx = -sa, upy = ca, fx = ca, fy = sa;
     var X = function (lx, ly) { return P.x + (lx * ca - ly * sa) * s; };
     var Y = function (lx, ly) { return P.y - (lx * sa + ly * ca) * s; };
+    var pt = function (lx, ly) { return [X(lx, ly), Y(lx, ly)]; };
 
     var wR = this.worldToScreen(bike.wheels[0].x, bike.wheels[0].y);
     var wF = this.worldToScreen(bike.wheels[1].x, bike.wheels[1].y);
@@ -271,109 +288,110 @@
     ctx.save();
     ctx.globalAlpha = opts.alpha == null ? 1 : opts.alpha;
 
-    /* shadow on the ground */
+    /* soft ground shadow */
     var g = bike.terrain.sample(bike.pos.x);
-    if (g.solid) {
+    if (g.solid && !opts.alpha) {
       var gp = this.worldToScreen(bike.pos.x, g.y);
       ctx.save();
-      ctx.globalAlpha *= 0.28;
+      ctx.globalAlpha *= 0.30;
       ctx.fillStyle = '#000';
       ctx.beginPath();
-      ctx.ellipse(gp.x, gp.y, 26 * s, 4.4 * s, 0, 0, Math.PI * 2);
+      ctx.ellipse(gp.x, gp.y, 24 * s, 4 * s, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
 
-    /* rear swingarm + frame */
-    var pt = function (lx, ly) { return [X(lx, ly), Y(lx, ly)]; };
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#3b3750';
-    ctx.lineWidth = Math.max(2.4, 5 * s);
+    ctx.lineJoin = 'round';
+
+    /* swingarm */
+    ctx.strokeStyle = '#413c58';
+    ctx.lineWidth = Math.max(2.2, 4.2 * s);
     ctx.beginPath();
     ctx.moveTo(wR.x, wR.y);
-    ctx.lineTo.apply(ctx, pt(-4, -4));
-    ctx.lineTo.apply(ctx, pt(8, 6));
-    ctx.lineTo(wF.x, wF.y);
+    ctx.lineTo.apply(ctx, pt(-2, -1));
     ctx.stroke();
 
     /* forks */
-    ctx.strokeStyle = '#4b465c';
-    ctx.lineWidth = Math.max(1.4, 2.6 * s);
+    ctx.strokeStyle = '#5a5474';
+    ctx.lineWidth = Math.max(1.8, 3.2 * s);
     ctx.beginPath();
-    ctx.moveTo.apply(ctx, pt(8, 6));
+    ctx.moveTo.apply(ctx, pt(9, 6));
     ctx.lineTo(wF.x, wF.y);
     ctx.stroke();
 
-    /* engine block */
-    ctx.fillStyle = '#2b2739';
+    /* engine */
+    ctx.fillStyle = '#332e46';
     ctx.beginPath();
-    ctx.moveTo.apply(ctx, pt(-8, -8)); ctx.lineTo.apply(ctx, pt(6, -9)); ctx.lineTo.apply(ctx, pt(9, -2));
-    ctx.lineTo.apply(ctx, pt(2, 3)); ctx.lineTo.apply(ctx, pt(-7, 2)); ctx.closePath();
+    ctx.moveTo.apply(ctx, pt(-7, -4)); ctx.lineTo.apply(ctx, pt(5, -5));
+    ctx.lineTo.apply(ctx, pt(7, 1)); ctx.lineTo.apply(ctx, pt(0, 4));
+    ctx.lineTo.apply(ctx, pt(-6, 3)); ctx.closePath();
     ctx.fill();
 
     /* tank */
     ctx.fillStyle = '#ffb347';
     ctx.beginPath();
-    ctx.moveTo.apply(ctx, pt(-14, 4)); ctx.lineTo.apply(ctx, pt(-2, 7)); ctx.lineTo.apply(ctx, pt(9, 4));
-    ctx.lineTo.apply(ctx, pt(7, -1)); ctx.lineTo.apply(ctx, pt(-6, -1)); ctx.closePath();
+    ctx.moveTo.apply(ctx, pt(-9, 4)); ctx.lineTo.apply(ctx, pt(1, 7));
+    ctx.lineTo.apply(ctx, pt(8, 5)); ctx.lineTo.apply(ctx, pt(6, 1));
+    ctx.lineTo.apply(ctx, pt(-7, 1)); ctx.closePath();
     ctx.fill();
 
     /* seat */
     ctx.fillStyle = '#2b2739';
     ctx.beginPath();
-    ctx.moveTo.apply(ctx, pt(-18, 4)); ctx.lineTo.apply(ctx, pt(-9, 5));
-    ctx.lineTo.apply(ctx, pt(-9, 1)); ctx.lineTo.apply(ctx, pt(-17, 1));
+    ctx.moveTo.apply(ctx, pt(-17, 4)); ctx.lineTo.apply(ctx, pt(-8, 5));
+    ctx.lineTo.apply(ctx, pt(-8, 1)); ctx.lineTo.apply(ctx, pt(-16, 1));
     ctx.closePath(); ctx.fill();
 
     /* handlebar */
-    ctx.strokeStyle = '#4a4560';
-    ctx.lineWidth = Math.max(1.4, 2.4 * s);
+    ctx.strokeStyle = '#6c6688';
+    ctx.lineWidth = Math.max(1.6, 2.6 * s);
     ctx.beginPath();
-    ctx.moveTo.apply(ctx, pt(10, 8)); ctx.lineTo.apply(ctx, pt(14, 13));
+    ctx.moveTo.apply(ctx, pt(10, 7)); ctx.lineTo.apply(ctx, pt(14, 11));
     ctx.stroke();
 
     /* ---- rider ---- */
     var lean = bike.lean || 0;
-    var hip = { x: -6 - lean * 3, y: 10 };
-    var sho = { x: 0 - lean * 4, y: 19 };
-    var head = { x: 2 - lean * 4.5, y: 25 };
-    var hand = { x: 13, y: 13 };
-    var foot = { x: -3, y: 1 };
+    var hip = [-7 - lean * 3, 9];
+    var sho = [1 - lean * 3.5, 17];
+    var head = [4.5 - lean * 4, 22];
+    var hand = [14, 11];
+    var knee = [-1, 2];
+    var foot = [-4, -2];
 
-    ctx.strokeStyle = '#232032';
-    ctx.lineWidth = Math.max(2.6, 5.4 * s);
+    ctx.strokeStyle = '#1d1a2a';
+    ctx.lineWidth = Math.max(3.2, 6.4 * s);
     ctx.beginPath();
-    ctx.moveTo(X(hip.x, hip.y), Y(hip.x, hip.y));
-    ctx.lineTo(X(sho.x, sho.y), Y(sho.x, sho.y));
+    ctx.moveTo.apply(ctx, pt(hip[0], hip[1]));
+    ctx.lineTo.apply(ctx, pt(sho[0], sho[1]));
     ctx.stroke();
 
-    /* leg */
-    ctx.lineWidth = Math.max(2.2, 4.6 * s);
+    ctx.lineWidth = Math.max(2.6, 5 * s);
     ctx.beginPath();
-    ctx.moveTo(X(hip.x, hip.y), Y(hip.x, hip.y));
-    ctx.lineTo(X(hip.x - 2, hip.y - 6), Y(hip.x - 2, hip.y - 6));
-    ctx.lineTo(X(foot.x, foot.y), Y(foot.x, foot.y));
+    ctx.moveTo.apply(ctx, pt(hip[0], hip[1]));
+    ctx.lineTo.apply(ctx, pt(knee[0], knee[1]));
+    ctx.lineTo.apply(ctx, pt(foot[0], foot[1]));
     ctx.stroke();
 
-    /* arm */
-    ctx.lineWidth = Math.max(1.8, 3.6 * s);
+    ctx.lineWidth = Math.max(2.2, 4 * s);
     ctx.beginPath();
-    ctx.moveTo(X(sho.x, sho.y), Y(sho.x, sho.y));
-    ctx.lineTo(X(hand.x - 3, hand.y + 1), Y(hand.x - 3, hand.y + 1));
-    ctx.lineTo(X(hand.x, hand.y), Y(hand.x, hand.y));
+    ctx.moveTo.apply(ctx, pt(sho[0], sho[1]));
+    ctx.lineTo.apply(ctx, pt((sho[0] + hand[0]) / 2 + 1, (sho[1] + hand[1]) / 2));
+    ctx.lineTo.apply(ctx, pt(hand[0], hand[1]));
     ctx.stroke();
 
     /* helmet */
+    var hx = X(head[0], head[1]), hy = Y(head[0], head[1]);
     ctx.beginPath();
-    ctx.arc(X(head.x, head.y), 5.2 * s, 0, Math.PI * 2);
+    ctx.arc(hx, hy, 4.8 * s, 0, Math.PI * 2);
     ctx.fillStyle = '#f6f2ea';
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(X(head.x + 2.4, head.y + 0.4), 3.2 * s, -0.9, 0.9);
+    ctx.arc(hx + 1.6 * s, hy + 0.4 * s, 3.1 * s, -0.85, 0.85);
     ctx.fillStyle = '#ffb347';
     ctx.fill();
 
-    /* wheels last so they sit over the frame */
+    /* wheels on top of the frame */
     wheel(ctx, wR.x, wR.y, R, bike.wheels[0].spin, bike.wheels[0].contact);
     wheel(ctx, wF.x, wF.y, R, bike.wheels[1].spin, bike.wheels[1].contact);
 
