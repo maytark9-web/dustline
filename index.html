@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DUSTLINE — ride the ridge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="A side-view motocross game for phones. Two thumbs, real weight, instant retry.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <canvas id="cv"></canvas>
+
+  <!-- ================= in-ride HUD ================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-id">
+        <span id="hudLevel">FIRST DUST</span>
+        <b id="hudTime">0.00</b>
+      </div>
+      <div class="hud-prog">
+        <div class="bar"><i id="progFill"></i><b id="progBike"></b></div>
+        <div class="ticks" id="progTicks"></div>
+      </div>
+      <div class="hud-right">
+        <span id="hudBest">--</span>
+        <button id="btnPause" class="icon-btn" aria-label="Pause">
+          <svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="popups"></div>
+
+    <div class="hud-speed"><b id="hudSpeed">0</b><span>km/h</span></div>
+    <div class="hud-coins"><span id="hudCoins">0</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg></div>
+
+    <div id="touch">
+      <div class="pad pad-left">
+        <button id="btnLeanBack" class="pad-btn" aria-label="Lean back">
+          <svg viewBox="0 0 48 48"><path d="M14 32a14 14 0 0 1 22-13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M30 10l8 8-9 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>BACK</span>
+        </button>
+        <button id="btnLeanFwd" class="pad-btn" aria-label="Lean forward">
+          <svg viewBox="0 0 48 48"><path d="M34 32a14 14 0 0 0-22-13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M18 10l-8 8 9 6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>FWD</span>
+        </button>
+      </div>
+      <div class="pad pad-right">
+        <button id="btnBrake" class="pad-btn brake" aria-label="Brake">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M24 13v11h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <span>BRAKE</span>
+        </button>
+        <button id="btnGas" class="pad-btn gas" aria-label="Throttle">
+          <svg viewBox="0 0 48 48"><path d="M24 8l10 18H14z" fill="currentColor"/><path d="M24 24l10 18H14z" fill="currentColor" opacity=".35"/></svg>
+          <span>GAS</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= home ================= -->
+  <div id="screenHome" class="screen">
+    <header class="top">
+      <div class="brand"><b>DUSTLINE</b><span>ride the ridge</span></div>
+      <div class="top-right">
+        <div class="coins"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></svg><b id="homeCoins">0</b></div>
+        <button id="btnWhy" class="icon-btn" aria-label="Design notes">
+          <svg viewBox="0 0 24 24"><path d="M12 17h.01M9.6 9.2a2.6 2.6 0 1 1 3.6 2.4c-.8.4-1.2 1-1.2 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button id="btnSound" class="icon-btn" aria-label="Sound">
+          <svg viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="panelCareer" class="panel">
+      <button class="nav" id="btnPrev" aria-label="Previous level">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="card">
+        <div class="card-top">
+          <span class="lv" id="lvLabel">LEVEL 01</span>
+          <span class="medal" id="lvMedal">○○○</span>
+        </div>
+        <h1 id="lvName">FIRST DUST</h1>
+        <p class="sub" id="lvSub">أول تراب</p>
+        <div class="times">
+          <div><span>BEST</span><b id="lvBest">--</b></div>
+          <div><span>GOLD</span><b id="lvGold">--</b></div>
+          <div><span>SILVER</span><b id="lvSilver">--</b></div>
+        </div>
+        <button id="btnRide" class="cta">RIDE</button>
+      </div>
+      <button class="nav" id="btnNext" aria-label="Next level">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </main>
+
+    <main id="panelEndless" class="panel hidden">
+      <div class="card wide">
+        <div class="card-top"><span class="lv">ENDLESS</span><span class="medal" id="endlessBest">0 m</span></div>
+        <h1>KEEP GOING</h1>
+        <p class="sub">الطريق ما بيخلصش — كل ما تكمّل يبقى أصعب</p>
+        <p class="hint">Crash ends the run. Restart is instant.</p>
+        <button id="btnEndless" class="cta">RIDE</button>
+      </div>
+    </main>
+
+    <main id="panelGarage" class="panel hidden">
+      <div class="garage" id="garageList"></div>
+    </main>
+
+    <main id="panelEditor" class="panel hidden">
+      <div class="editor-wrap">
+        <canvas id="edCanvas"></canvas>
+        <div class="editor-bar">
+          <button id="edTest" class="cta small">TEST RIDE</button>
+          <button id="edSave" class="ghost-btn">SAVE</button>
+          <button id="edClear" class="ghost-btn">CLEAR</button>
+          <button id="edCode" class="ghost-btn">SHARE CODE</button>
+        </div>
+        <p class="editor-hint">Draw the ground with your finger — the line becomes the track.</p>
+      </div>
+    </main>
+
+    <footer class="tabs">
+      <button class="tab active" data-tab="career">CAREER</button>
+      <button class="tab" data-tab="endless">ENDLESS</button>
+      <button class="tab" data-tab="editor">EDITOR</button>
+      <button class="tab" data-tab="garage">GARAGE</button>
+    </footer>
+  </div>
+
+  <!-- ================= pause ================= -->
+  <div id="screenPause" class="screen overlay hidden">
+    <div class="dialog">
+      <h2>PAUSED</h2>
+      <button id="btnResume" class="cta">RESUME</button>
+      <button id="btnRestart" class="ghost-btn">RESTART</button>
+      <button id="btnQuit" class="ghost-btn">QUIT</button>
+      <label class="switch"><input type="checkbox" id="chkGhost" checked><span>Ghost</span></label>
+      <label class="switch"><input type="checkbox" id="chkSound" checked><span>Sound</span></label>
+      <label class="switch"><input type="checkbox" id="chkHaptics" checked><span>Vibration</span></label>
+    </div>
+  </div>
+
+  <!-- ================= results ================= -->
+  <div id="screenResults" class="screen overlay hidden">
+    <div class="dialog wide">
+      <div class="res-head"><span id="resMedal" class="medal big">★★★</span><h2 id="resTitle">FINISHED</h2></div>
+      <div class="res-grid">
+        <div><span>TIME</span><b id="resTime">0.00</b></div>
+        <div><span>BEST</span><b id="resBest">0.00</b></div>
+        <div><span>FALLS</span><b id="resFalls">0</b></div>
+        <div><span>COINS</span><b id="resCoins">0</b></div>
+      </div>
+      <p class="res-tricks" id="resTricks"></p>
+      <div class="res-btns">
+        <button id="btnRetry" class="ghost-btn">RETRY</button>
+        <button id="btnNextLevel" class="cta">NEXT</button>
+        <button id="btnMenu" class="ghost-btn">MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= why panel ================= -->
+  <div id="screenWhy" class="screen overlay hidden">
+    <div class="dialog wide">
+      <h2>BUILT FROM WHAT ANNOYS PEOPLE</h2>
+      <ul class="why-list">
+        <li><b>Ads between runs</b><span>None. Ever.</span></li>
+        <li><b>Bikes behind paywalls</b><span>Everything is earned by riding.</span></li>
+        <li><b>30-second loads</b><span>The whole game is under a megabyte and loads instantly.</span></li>
+        <li><b>Restart from the start</b><span>Checkpoints everywhere, retry in a quarter second.</span></li>
+        <li><b>Camera zoom hiding the next obstacle</b><span>Fixed zoom, and the camera looks where you are going.</span></li>
+        <li><b>Confusing world map</b><span>One strip: next level, one tap.</span></li>
+        <li><b>Forced ghosts</b><span>Your ghost is yours to switch off.</span></li>
+        <li><b>Energy bars</b><span>Ride as long as you want.</span></li>
+      </ul>
+      <button id="btnWhyClose" class="cta">GOT IT</button>
+    </div>
+  </div>
+
+  <div id="rotate" class="hidden">
+    <div class="rot-ico"></div>
+    <p>لف الموبايل بالعرض<br><span>Turn your phone sideways</span></p>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+
+<script src="js/physics.js"></script>
+<script src="js/render.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
