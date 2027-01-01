@@ -12,35 +12,35 @@
       skyTop: '#1a1233', skyMid: '#5b2a53', skyBot: '#ff8a4c',
       sun: '#ffd7a0', sunGlow: 'rgba(255,150,80,0.35)',
       ridge: ['#2c2145', '#211a36', '#171226'],
-      ground: '#0b0912', groundEdge: '#ffb347', groundGlow: 'rgba(255,179,71,0.20)',
+      ground: '#08070d', groundTop: '#1b1727', groundEdge: '#ffb347', groundGlow: 'rgba(255,179,71,0.20)',
       haze: 'rgba(255,138,76,0.10)', stars: 0, rain: 0
     },
     dawn: {
       skyTop: '#12182f', skyMid: '#4a4a72', skyBot: '#ffb38a',
       sun: '#fff0c9', sunGlow: 'rgba(255,200,150,0.30)',
       ridge: ['#2b2f4e', '#20233a', '#141626'],
-      ground: '#0a0a11', groundEdge: '#ffd08a', groundGlow: 'rgba(255,208,138,0.18)',
+      ground: '#08080e', groundTop: '#191826', groundEdge: '#ffd08a', groundGlow: 'rgba(255,208,138,0.18)',
       haze: 'rgba(255,179,138,0.10)', stars: 0, rain: 0
     },
     night: {
       skyTop: '#05060f', skyMid: '#0d1430', skyBot: '#22335c',
       sun: '#dfe9ff', sunGlow: 'rgba(160,190,255,0.22)',
       ridge: ['#131c33', '#0e1526', '#080c16'],
-      ground: '#05070d', groundEdge: '#7fd4ff', groundGlow: 'rgba(127,212,255,0.18)',
+      ground: '#04060b', groundTop: '#131a2b', groundEdge: '#7fd4ff', groundGlow: 'rgba(127,212,255,0.18)',
       haze: 'rgba(120,160,255,0.08)', stars: 1, rain: 0
     },
     canyon: {
       skyTop: '#241019', skyMid: '#6b2434', skyBot: '#ff9a5a',
       sun: '#ffcf9b', sunGlow: 'rgba(255,120,70,0.32)',
       ridge: ['#4a1f2b', '#341621', '#1e0d14'],
-      ground: '#0d0708', groundEdge: '#ff8f5a', groundGlow: 'rgba(255,143,90,0.18)',
+      ground: '#0a0506', groundTop: '#1d1218', groundEdge: '#ff8f5a', groundGlow: 'rgba(255,143,90,0.18)',
       haze: 'rgba(255,120,80,0.12)', stars: 0, rain: 0
     },
     storm: {
       skyTop: '#0b1116', skyMid: '#1d2a33', skyBot: '#556a72',
       sun: '#cfe3e6', sunGlow: 'rgba(190,220,225,0.18)',
       ridge: ['#1b262d', '#141d23', '#0b1216'],
-      ground: '#070a0c', groundEdge: '#9ee6d8', groundGlow: 'rgba(158,230,216,0.16)',
+      ground: '#05080a', groundTop: '#141d21', groundEdge: '#9ee6d8', groundGlow: 'rgba(158,230,216,0.16)',
       haze: 'rgba(160,200,205,0.10)', stars: 0, rain: 1
     }
   };

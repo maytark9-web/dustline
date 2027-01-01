@@ -395,7 +395,7 @@
     var b = G.bike;
     if (!b) return;
     var c = renderer.cam;
-    var look = clamp(b.vel.x * 0.30, -60, 230);
+    var look = clamp(b.vel.x * 0.16, -40, 105);
     var tx = b.pos.x + look;
     var ty = b.pos.y + 6;
     if (b.pos.y < (G.terrain ? G.terrain.minY : 0) - 100) ty = b.pos.y + 20;

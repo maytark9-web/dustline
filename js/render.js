@@ -28,7 +28,7 @@
     this.w = w; this.h = h;
     this.cv.width = Math.round(w * dpr);
     this.cv.height = Math.round(h * dpr);
-    this.scale = Math.max(0.55, h / 430);
+    this.scale = Math.max(1.0, Math.min(2.4, h / 250));
   };
 
   Renderer.prototype.setLevel = function (pal, seed) {
@@ -145,7 +145,10 @@
       var last = pts[Math.min(i1, pts.length - 1)];
       ctx.lineTo((last.x - this.cam.sx) * s + w * 0.34, bottom);
       ctx.closePath();
-      ctx.fillStyle = p.ground;
+      var tg = ctx.createLinearGradient(0, h * 0.45, 0, h);
+      tg.addColorStop(0, p.groundTop || '#16131f');
+      tg.addColorStop(1, p.ground);
+      ctx.fillStyle = tg;
       ctx.fill();
 
       /* bright edge along the surface */
@@ -224,10 +227,10 @@
   function wheel(ctx, x, y, r, spin, contact) {
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fillStyle = '#12111a';
+    ctx.fillStyle = '#1c1a26';
     ctx.fill();
     ctx.lineWidth = Math.max(1.6, r * 0.22);
-    ctx.strokeStyle = '#2a2735';
+    ctx.strokeStyle = '#3a3648';
     ctx.stroke();
     /* rim */
     ctx.beginPath();
@@ -284,7 +287,7 @@
     /* rear swingarm + frame */
     var pt = function (lx, ly) { return [X(lx, ly), Y(lx, ly)]; };
     ctx.lineCap = 'round';
-    ctx.strokeStyle = '#0e0d15';
+    ctx.strokeStyle = '#3b3750';
     ctx.lineWidth = Math.max(2.4, 5 * s);
     ctx.beginPath();
     ctx.moveTo(wR.x, wR.y);
@@ -302,7 +305,7 @@
     ctx.stroke();
 
     /* engine block */
-    ctx.fillStyle = '#1b1926';
+    ctx.fillStyle = '#2b2739';
     ctx.beginPath();
     ctx.moveTo.apply(ctx, pt(-8, -8)); ctx.lineTo.apply(ctx, pt(6, -9)); ctx.lineTo.apply(ctx, pt(9, -2));
     ctx.lineTo.apply(ctx, pt(2, 3)); ctx.lineTo.apply(ctx, pt(-7, 2)); ctx.closePath();
@@ -316,14 +319,14 @@
     ctx.fill();
 
     /* seat */
-    ctx.fillStyle = '#1b1926';
+    ctx.fillStyle = '#2b2739';
     ctx.beginPath();
     ctx.moveTo.apply(ctx, pt(-18, 4)); ctx.lineTo.apply(ctx, pt(-9, 5));
     ctx.lineTo.apply(ctx, pt(-9, 1)); ctx.lineTo.apply(ctx, pt(-17, 1));
     ctx.closePath(); ctx.fill();
 
     /* handlebar */
-    ctx.strokeStyle = '#2a2735';
+    ctx.strokeStyle = '#4a4560';
     ctx.lineWidth = Math.max(1.4, 2.4 * s);
     ctx.beginPath();
     ctx.moveTo.apply(ctx, pt(10, 8)); ctx.lineTo.apply(ctx, pt(14, 13));
@@ -337,7 +340,7 @@
     var hand = { x: 13, y: 13 };
     var foot = { x: -3, y: 1 };
 
-    ctx.strokeStyle = '#0f0e16';
+    ctx.strokeStyle = '#232032';
     ctx.lineWidth = Math.max(2.6, 5.4 * s);
     ctx.beginPath();
     ctx.moveTo(X(hip.x, hip.y), Y(hip.x, hip.y));
