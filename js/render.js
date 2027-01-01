@@ -282,13 +282,14 @@
     }
 
     /* rear swingarm + frame */
+    var pt = function (lx, ly) { return [X(lx, ly), Y(lx, ly)]; };
     ctx.lineCap = 'round';
     ctx.strokeStyle = '#0e0d15';
     ctx.lineWidth = Math.max(2.4, 5 * s);
     ctx.beginPath();
     ctx.moveTo(wR.x, wR.y);
-    ctx.lineTo(X(-4, -4));
-    ctx.lineTo(X(8, 6));
+    ctx.lineTo.apply(ctx, pt(-4, -4));
+    ctx.lineTo.apply(ctx, pt(8, 6));
     ctx.lineTo(wF.x, wF.y);
     ctx.stroke();
 
@@ -296,33 +297,36 @@
     ctx.strokeStyle = '#4b465c';
     ctx.lineWidth = Math.max(1.4, 2.6 * s);
     ctx.beginPath();
-    ctx.moveTo(X(8, 6));
+    ctx.moveTo.apply(ctx, pt(8, 6));
     ctx.lineTo(wF.x, wF.y);
     ctx.stroke();
 
     /* engine block */
     ctx.fillStyle = '#1b1926';
     ctx.beginPath();
-    ctx.moveTo(X(-8, -8)); ctx.lineTo(X(6, -9)); ctx.lineTo(X(9, -2));
-    ctx.lineTo(X(2, 3)); ctx.lineTo(X(-7, 2)); ctx.closePath();
+    ctx.moveTo.apply(ctx, pt(-8, -8)); ctx.lineTo.apply(ctx, pt(6, -9)); ctx.lineTo.apply(ctx, pt(9, -2));
+    ctx.lineTo.apply(ctx, pt(2, 3)); ctx.lineTo.apply(ctx, pt(-7, 2)); ctx.closePath();
     ctx.fill();
 
-    /* tank + seat */
+    /* tank */
     ctx.fillStyle = '#ffb347';
     ctx.beginPath();
-    ctx.moveTo(X(-14, 4)); ctx.lineTo(X(-2, 7)); ctx.lineTo(X(9, 4));
-    ctx.lineTo(X(7, -1)); ctx.lineTo(X(-6, -1)); ctx.closePath();
+    ctx.moveTo.apply(ctx, pt(-14, 4)); ctx.lineTo.apply(ctx, pt(-2, 7)); ctx.lineTo.apply(ctx, pt(9, 4));
+    ctx.lineTo.apply(ctx, pt(7, -1)); ctx.lineTo.apply(ctx, pt(-6, -1)); ctx.closePath();
     ctx.fill();
+
+    /* seat */
     ctx.fillStyle = '#1b1926';
     ctx.beginPath();
-    ctx.moveTo(X(-18, 4)); ctx.lineTo(X(-9, 5)); ctx.lineTo(X(-9, 1)); ctx.lineTo(X(-17, 1));
+    ctx.moveTo.apply(ctx, pt(-18, 4)); ctx.lineTo.apply(ctx, pt(-9, 5));
+    ctx.lineTo.apply(ctx, pt(-9, 1)); ctx.lineTo.apply(ctx, pt(-17, 1));
     ctx.closePath(); ctx.fill();
 
     /* handlebar */
     ctx.strokeStyle = '#2a2735';
     ctx.lineWidth = Math.max(1.4, 2.4 * s);
     ctx.beginPath();
-    ctx.moveTo(X(10, 8)); ctx.lineTo(X(14, 13));
+    ctx.moveTo.apply(ctx, pt(10, 8)); ctx.lineTo.apply(ctx, pt(14, 13));
     ctx.stroke();
 
     /* ---- rider ---- */

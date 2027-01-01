@@ -1,5 +1,5 @@
 /* DUSTLINE service worker — fresh when online, playable offline after the first load */
-var CACHE = 'dustline-v2';
+var CACHE = 'dustline-v3';
 var FILES = [
   './', 'index.html', 'css/style.css', 'js/physics.js', 'js/render.js',
   'js/levels.js', 'js/game.js', 'manifest.webmanifest',
