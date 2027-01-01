@@ -113,7 +113,7 @@
     slipK: 300,
     rollResist: 1.5,
     drag: 0.0015,
-    leanGround: 26000,
+    leanGround: 20000,
     leanAir: 1400,
     weightShift: 8,
     dampAir: 1.15,
@@ -291,10 +291,10 @@
       var loL = slopeA - 0.30 - (b.lean < 0 ? 0.60 : 0);
       if (b.ang > hiL) {
         T -= (b.ang - hiL) * 250000;
-        if (b.omega > 4) b.omega = 4;
+        if (b.omega > 0.9) b.omega = 0.9;
       } else if (b.ang < loL) {
         T += (loL - b.ang) * 250000;
-        if (b.omega < -4) b.omega = -4;
+        if (b.omega < -0.9) b.omega = -0.9;
       }
     }
 
