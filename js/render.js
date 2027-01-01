@@ -161,7 +161,7 @@
         var q = pts[k];
         if (!q.solid) { started = false; continue; }
         var qx = (q.x - this.cam.sx) * s + w * 0.34;
-        var qy = h * 0.66 - (q.y - this.cam.sy) * s;
+        var qy = h * 0.60 - (q.y - this.cam.sy) * s;
         if (!started) { ctx.moveTo(qx, qy); started = true; }
         else ctx.lineTo(qx, qy);
       }
