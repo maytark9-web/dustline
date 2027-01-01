@@ -196,7 +196,8 @@
     b.landedThisStep = 0;
 
     /* rider weight shift moves the centre of mass fore/aft */
-    var comOff = b.lean * S.weightShift;          /* + = rider shifts back, nose lifts */
+    var leanAuth0 = clamp(Math.abs(b.vel.x) / 320, 0, 1);
+    var comOff = b.lean * S.weightShift * leanAuth0;   /* + = rider shifts back, nose lifts */
     T += (comOff * ca) * (S.gravity * S.mass);
 
     for (var wi = 0; wi < 2; wi++) {
@@ -301,6 +302,10 @@
     /* lean: on the ground the rider's weight does most of it, in the air it is a gyro */
     var leanAuth = clamp(Math.abs(b.vel.x) / 320, 0, 1);
     T += b.lean * (grounded ? S.leanGround * leanAuth : S.leanAir);
+    /* at walking pace the bike cannot loop over itself */
+    if (grounded && Math.abs(b.vel.x) < 140 && Math.abs(b.ang) > 0.42) {
+      T -= Math.sign(b.ang) * 42000;
+    }
     T -= b.omega * (grounded ? S.dampGround : S.dampAir);
 
     /* air stability: with no lean input the bike settles toward its flight path,
