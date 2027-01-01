@@ -59,7 +59,7 @@
     var s = this.scale;
     return {
       x: (x - this.cam.sx) * s + this.w * 0.34,
-      y: this.h * 0.66 - (y - this.cam.sy) * s
+      y: this.h * 0.60 - (y - this.cam.sy) * s
     };
   };
 
@@ -136,7 +136,7 @@
       var pt = pts[i];
       if (!pt.solid) { started = false; continue; }
       var sx = (pt.x - this.cam.sx) * s + w * 0.34;
-      var sy = h * 0.66 - (pt.y - this.cam.sy) * s;
+      var sy = h * 0.60 - (pt.y - this.cam.sy) * s;
       if (!started) { ctx.moveTo(sx, bottom); ctx.lineTo(sx, sy); started = true; }
       else ctx.lineTo(sx, sy);
     }
@@ -174,7 +174,7 @@
       var fx = (finishX - this.cam.sx) * s + w * 0.34;
       if (fx > -60 && fx < w + 60) {
         var g = terrain.sample(finishX);
-        var fy = h * 0.66 - (g.y - this.cam.sy) * s;
+        var fy = h * 0.60 - (g.y - this.cam.sy) * s;
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx, fy - 60 * s); ctx.stroke();
@@ -198,7 +198,7 @@
       if (x < -30 || x > w + 30) continue;
       var g = this.terrain.sample(cps[i]);
       if (!g.solid) continue;
-      var y = h * 0.66 - (g.y - this.cam.sy) * s;
+      var y = h * 0.60 - (g.y - this.cam.sy) * s;
       var on = i <= active;
       ctx.save();
       ctx.strokeStyle = on ? 'rgba(255,179,71,.85)' : 'rgba(255,255,255,.30)';

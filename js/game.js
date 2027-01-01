@@ -397,7 +397,7 @@
     var c = renderer.cam;
     var look = clamp(b.vel.x * 0.30, -60, 230);
     var tx = b.pos.x + look;
-    var ty = b.pos.y + 34;
+    var ty = b.pos.y + 6;
     if (b.pos.y < (G.terrain ? G.terrain.minY : 0) - 100) ty = b.pos.y + 20;
     var k = 1 - Math.pow(0.0008, dt);
     c.x += (tx - c.x) * k;
