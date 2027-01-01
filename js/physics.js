@@ -299,7 +299,8 @@
     }
 
     /* lean: on the ground the rider's weight does most of it, in the air it is a gyro */
-    T += b.lean * (grounded ? S.leanGround : S.leanAir);
+    var leanAuth = clamp(Math.abs(b.vel.x) / 320, 0, 1);
+    T += b.lean * (grounded ? S.leanGround * leanAuth : S.leanAir);
     T -= b.omega * (grounded ? S.dampGround : S.dampAir);
 
     /* air stability: with no lean input the bike settles toward its flight path,
