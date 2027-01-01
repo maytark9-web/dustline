@@ -189,6 +189,22 @@
       ctx.restore();
     }
 
+    /* rocks and tufts along the surface for texture */
+    ctx.save();
+    for (var q2 = i0; q2 < i1; q2 += 5) {
+      var rp = pts[q2];
+      if (!rp.solid || (q2 % 10 !== 0)) continue;
+      var rx3 = (rp.x - this.cam.sx) * s + w * 0.34;
+      if (rx3 < -20 || rx3 > w + 20) continue;
+      var ry3 = h * 0.60 - (rp.y - this.cam.sy) * s;
+      var sz = ((q2 * 37) % 5) + 1;
+      ctx.fillStyle = 'rgba(255,255,255,.055)';
+      ctx.beginPath();
+      ctx.arc(rx3, ry3 + 5 * s + sz, (1.6 + sz * 0.7) * s, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
     /* finish flag */
     if (finishX != null) {
       var fx = (finishX - this.cam.sx) * s + w * 0.34;
