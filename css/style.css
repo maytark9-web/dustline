@@ -70,7 +70,7 @@ b{font-variant-numeric:tabular-nums}
   padding:18px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   box-shadow:0 18px 50px rgba(0,0,0,.45)}
 .card.wide{width:min(520px,80vw)}
-.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
 .medal{color:var(--amber);letter-spacing:.18em}
 .medal.big{font-size:22px}
 .times{display:flex;gap:18px;margin:10px 0 14px}
@@ -99,7 +99,7 @@ b{font-variant-numeric:tabular-nums}
 .bike-card.owned{border-color:var(--line-strong)}
 .bike-card.selected{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
 .bike-card h3{margin:0 0 2px;font-size:14px;letter-spacing:.06em}
-.bike-card .b-sub{font-size:11px;color:var(--ink-dim);margin:0 0 8px}
+.bike-card .b-sub{font-size:11px;color:var(--ink-dim);margin:0 0 8px;text-align:left}
 .stat{display:flex;align-items:center;gap:6px;margin:4px 0}
 .stat span{font-size:9px;letter-spacing:.1em;color:var(--ink-dim);width:44px;text-transform:uppercase}
 .stat i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.10);overflow:hidden;display:block}
