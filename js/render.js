@@ -197,10 +197,10 @@
       var rx3 = (rp.x - this.cam.sx) * s + w * 0.34;
       if (rx3 < -20 || rx3 > w + 20) continue;
       var ry3 = h * 0.60 - (rp.y - this.cam.sy) * s;
-      var sz = ((q2 * 37) % 5) + 1;
-      ctx.fillStyle = 'rgba(255,255,255,.055)';
+      var sz = ((q2 * 37) % 3) + 1;
+      ctx.fillStyle = 'rgba(255,255,255,.035)';
       ctx.beginPath();
-      ctx.arc(rx3, ry3 + 5 * s + sz, (1.6 + sz * 0.7) * s, 0, Math.PI * 2);
+      ctx.arc(rx3, ry3 + 7 * s + sz, (0.9 + sz * 0.5) * s, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
