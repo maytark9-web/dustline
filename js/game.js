@@ -232,7 +232,10 @@
     hide($('screenHome')); hide($('screenResults')); hide($('screenPause'));
     show($('hud'));
     $('hudLevel').textContent = level.name;
-    $('hudBest').textContent = Save.data.best[key] ? fmt(Save.data.best[key]) : '--';
+    $('hudBest').textContent = mode === 'endless'
+      ? Math.round(Save.data.endlessBest || 0) + ' m best'
+      : (Save.data.best[key] ? fmt(Save.data.best[key]) : '--');
+    document.querySelector('.hud-prog').style.display = (mode === 'endless') ? 'none' : '';
     $('hudCoins').textContent = '0';
     var t = targetsFor(level);
     G.targets = t;
@@ -474,7 +477,9 @@
     var box = $('progTicks');
     if (!box || !G.terrain) return;
     box.innerHTML = '';
-    for (var i = 0; i < G.checkpoints.length; i++) {
+    var lo = 0, hi = G.checkpoints.length;
+    if (hi > 10) { lo = Math.max(0, G.cpIndex - 2); hi = Math.min(hi, lo + 7); }
+    for (var i = lo; i < hi; i++) {
       var t = (G.checkpoints[i] - G.startX) / (G.finishX - G.startX);
       var el = document.createElement('i');
       el.style.left = (t * 100).toFixed(1) + '%';
@@ -488,7 +493,7 @@
     if (!b) return;
     $('hudTime').textContent = fmt(G.time);
     $('hudSpeed').textContent = Math.round(b.kmh());
-    $('hudCoins').textContent = G.trickScore;
+    $('hudCoins').textContent = G.mode === 'endless' ? (Math.round(G.distance / 10) + ' m') : G.trickScore;
     var t = clamp((b.pos.x - G.startX) / (G.finishX - G.startX), 0, 1);
     $('progFill').style.width = (t * 100).toFixed(1) + '%';
     $('progBike').style.left = (t * 100).toFixed(1) + '%';
